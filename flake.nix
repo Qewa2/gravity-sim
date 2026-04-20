@@ -1,16 +1,23 @@
 {
         description = "GTK Rust dev shell";
 
-        inputs.nixpkgs.url = "github:NixOS/nixpkgs";
+        inputs = {
+                nixpkgs.url = "github:NixOS/nixpkgs";
 
-        outputs = { self, nixpkgs }: {
-                devShells.x86_64-linux.default =
-                        let pkgs = import nixpkgs { system = "x86_64-linux"; };
-                        in pkgs.mkShell {
+                flake-parts.url = "github:hercules-ci/flake-parts";
+        };
+
+        outputs = inputs:
+                inputs.flake-parts.lib.mkFlake { inherit inputs; }
+                {
+                        systems = [ "x86_64-linux" ];
+                        perSystem = { pkgs, ... }: {
+                                devShells.default = pkgs.mkShell {
                                         packages = with pkgs; [
                                                 pkg-config
                                                 gtk4
                                         ];
                                 };
-        };
+                        };
+                };
 }
