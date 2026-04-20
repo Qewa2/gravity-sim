@@ -414,7 +414,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "gtk-Test"
+name = "gtk-test"
 version = "0.1.0"
 dependencies = [
  "glib 0.17.10",
