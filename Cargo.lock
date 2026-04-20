@@ -383,6 +383,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gravity-sim"
+version = "0.1.0"
+dependencies = [
+ "glib 0.17.10",
+ "gtk4",
+]
+
+[[package]]
 name = "gsk4"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -411,14 +419,6 @@ dependencies = [
  "libc",
  "pango-sys",
  "system-deps",
-]
-
-[[package]]
-name = "gtk-test"
-version = "0.1.0"
-dependencies = [
- "glib 0.17.10",
- "gtk4",
 ]
 
 [[package]]
