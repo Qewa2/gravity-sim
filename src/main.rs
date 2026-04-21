@@ -1,8 +1,4 @@
-use gtk4;
-use gtk4::prelude::*;
-use gtk4::{Application, ApplicationWindow, glib};
-
-use core::renderer::{Renderer, Window};
+use gravity_sim::core::{renderer::renderer::Renderer, window::window::Window};
 
 fn main() {
         /*
@@ -25,7 +21,7 @@ fn main() {
         app.run()
         */
         let mut window: Window = Window::new();
-        window.title = "Gravity Simulation";
+        window.title = "Gravity Simulation".to_string();
         window.width = 1920;
         window.height = 1080;
 
