@@ -1,8 +1,9 @@
 use crate::core::renderer::renderer::Renderer;
 
-use gtk4::{Application, ApplicationWindow, gio::traits::ApplicationExt};
+use gtk4::prelude::*;
+use gtk4::{gio::traits::ApplicationExt};
 
-struct Window {
+pub struct Window {
         app: gtk4::Application,
         pub title: String,
         pub renderer: Renderer,
@@ -12,29 +13,29 @@ struct Window {
 
 impl Window {
         pub fn new() -> Self {
-                Self { 
-                        app: gtk4::Application::builder()
-                                .application_id("")
-                                .build(),
+                Self {
+                        app: gtk4::Application::builder().application_id("").build(),
                         title: String::new(),
                         renderer: Renderer::new(),
                         width: 1920,
-                        height: 1080
+                        height: 1080,
                 }
         }
         pub fn init(&mut self) {
-                self.app = gtk4::Application::builder()
-                        .application_id(self.title)
-                        .build();
-                
-                self.app.connect_activate(|app| {
+                let title = self.title.clone();
+                let width = self.width;
+                let height = self.height;
+
+                self.app = gtk4::Application::builder().application_id(self.title.clone()).build();
+
+                self.app.connect_activate(move |app| {
                         let app_window = gtk4::ApplicationWindow::builder()
                                 .application(app)
-                                .title(self.title)
-                                .default_width(self.width)
-                                .default_height(self.height)
+                                .title(&title)
+                                .default_width(width)
+                                .default_height(height)
                                 .build();
-                        
+
                         app_window.present();
                 });
         }
