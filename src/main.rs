@@ -1,10 +1,11 @@
 use gtk4;
 use gtk4::prelude::*;
-use gtk4::{glib, Application, ApplicationWindow};
+use gtk4::{Application, ApplicationWindow, glib};
 
-use core::renderer::Rendere;
+use core::renderer::{Renderer, Window};
 
-fn main() -> glib::ExitCode {
+fn main() {
+        /*
         let renderer: Renderer;
         let app = Application::builder()
                 .application_id("Gravity Simulation")
@@ -22,4 +23,12 @@ fn main() -> glib::ExitCode {
         });
 
         app.run()
+        */
+        let mut window: Window = Window::new();
+        window.title = "Gravity Simulation";
+        window.width = 1920;
+        window.height = 1080;
+
+        window.init();
+        window.show();
 }

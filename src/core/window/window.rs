@@ -1,10 +1,9 @@
-use core::renderer::Renderer;
+use crate::core::renderer::renderer::Renderer;
 
 use gtk4::{Application, ApplicationWindow, gio::traits::ApplicationExt};
 
 struct Window {
         app: gtk4::Application,
-        app_window: Null,
         pub title: String,
         pub renderer: Renderer,
         pub width: i32,
@@ -17,36 +16,35 @@ impl Window {
                         app: gtk4::Application::builder()
                                 .application_id("")
                                 .build(),
-                        app_window: gtk4::ApplicationWindow::builder()
-                                .application(self.app)
-                                .title("")
-                                .default_width(1920)
-                                .default_height(1080)
-                                .build(),
                         title: String::new(),
                         renderer: Renderer::new(),
                         width: 1920,
                         height: 1080
                 }
         }
-        pub fn init(&mut self) -> Null {
+        pub fn init(&mut self) {
                 self.app = gtk4::Application::builder()
                         .application_id(self.title)
                         .build();
                 
                 self.app.connect_activate(|app| {
-                        self.app_window = gtk4::ApplicationWindow::builder()
+                        let app_window = gtk4::ApplicationWindow::builder()
                                 .application(app)
                                 .title(self.title)
                                 .default_width(self.width)
                                 .default_height(self.height)
                                 .build();
                         
-                        self.layout();
+                        app_window.present();
                 });
         }
-        pub fn layout(&self);
-        pub fn show(&self) -> Null {
-                self.window.present();
+        pub fn show(&self) {
+                self.app.run();
+        }
+}
+
+impl Default for Window {
+        fn default() -> Self {
+                Self::new()
         }
 }
