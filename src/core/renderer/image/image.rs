@@ -1,7 +1,9 @@
+use std::vec::Vec;
+
 pub struct Image {
-        height: i32,
-        width: i32,
-        data: std::Vector,
+        pub height: i32,
+        pub width: i32,
+        pub data: Vec<u8>,
 }
 
 impl Image {

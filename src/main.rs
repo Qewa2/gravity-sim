@@ -1,4 +1,4 @@
-use gravity_sim::core::{renderer::renderer::Renderer, window::window::Window};
+use crate::core::{renderer::renderer::Renderer, window::window::Window};
 
 fn main() {
         /*
